@@ -1,0 +1,486 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+<variables>
+<variable id="HYVM|s11o;d-Y~p)|AAn">Y</variable>
+<variable id="0DEzR;d=.je~Brs}^2ye">X</variable>
+<variable id="pEsGO!8v$e^gTi.7px76">Yaw</variable>
+<variable id="F(Qn8r2#A7m7Hpf5XI}C">Denominator</variable>
+<variable id="hI#%qaYyspk,BAVaxq)@">frontLeft</variable>
+<variable id="TR={l75($e54bqt+sF#o">backRight</variable>
+<variable id="w5g[_AM}B0CEY};_^c3V">backLeft</variable>
+<variable id="Td$~#S2S5mVu8r)fJ,!j">frontRight</variable>
+</variables>
+<block type="procedures_defnoreturn" id="WtpyD@tEu+EoY=P9iY,D" deletable="false" x="-28" y="-402">
+<field name="NAME">runOpMode</field>
+<comment pinned="false" h="45" w="532">This function is executed when this OpMode is selected from the Driver Station.</comment>
+<statement name="STACK">
+<block type="comment" id="Lc#BFtj*NTB48YL;eBl.">
+<field name="COMMENT"/>
+<next>
+<block type="dcMotor_setProperty_Direction" id="I{u|4Ay8:d3:[^h8~U{g">
+<field name="IDENTIFIER">backLeftDriveMotorAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"backLeftDriveMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="90dFLkSm`_G%hXU08-Pd">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="6@xsU)vQq1qJ~C3dwi:+">
+<field name="IDENTIFIER">backArmExtensionMotorAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"backArmExtensionMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="-2uU`awk(,;GcI34L#RE">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_waitForStart" id=":`$wN_ci`O;o6P0~.(+g">
+<next>
+<block type="controls_if" id="}Q?5mbxSO8Di;i!__6[y">
+<value name="IF0">
+<block type="linearOpMode_opModeIsActive" id=")o%YFX/#9kvv^sgXr4~5"/>
+</value>
+<statement name="DO0">
+<block type="comment" id="(rU-p_T_/B|vExcs}liL">
+<field name="COMMENT">Put run blocks here.</field>
+<next>
+<block type="controls_whileUntil" id="^0Kagy/e+Ea{rbZPv2G6">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="linearOpMode_opModeIsActive" id="e)cr{!2VIET83s,JWC.="/>
+</value>
+<statement name="DO">
+<block type="variables_set" id="Tv*):s5f]$@4?AkQjce,">
+<field name="VAR" id="HYVM|s11o;d-Y~p)|AAn">Y</field>
+<value name="VALUE">
+<block type="math_single" id="=^o*GcnOkdlt(RF*m)/$">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number" id="F]:@$}7|^7!ozlEIit)w">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="1l`jVOq,qbyHFO;VeIM3">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id="pkk0uOao!6.-Y^:e.r6I">
+<field name="VAR" id="0DEzR;d=.je~Brs}^2ye">X</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="-!Ru!0b-t_qG?HwJ;:rQ">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="cp1D9(BR,;]pBy{SVxqo">
+<field name="NUM">1</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="^j_X3ao|kKv/|I=*oP/]">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="VM}y{5j0}KAUETUoB6UW">
+<field name="NUM">1.1</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id="^n}~D%Oln[,9Hjx4fdP`">
+<field name="VAR" id="pEsGO!8v$e^gTi.7px76">Yaw</field>
+<value name="VALUE">
+<block type="gamepad_getProperty_Number" id="#b1Z%_BElrIns;B.Os5c">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<next>
+<block type="variables_set" id="OTw$@2Hi;Tsvr.wC0naJ">
+<field name="VAR" id="F(Qn8r2#A7m7Hpf5XI}C">Denominator</field>
+<value name="VALUE">
+<block type="math_on_list" id="gK}nV/ePWTyD|4)kJv-L">
+<mutation op="MAX"/>
+<field name="OP">MAX</field>
+<value name="LIST">
+<block type="lists_create_with" id="fV8|!CKc|}|5XT8j(%D8">
+<mutation items="4"/>
+<value name="ADD0">
+<block type="math_single" id="MT+}0]Hk17k:I2r*d8b(">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="r`-5rvXt4WH`!INMk2!b">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="Dru^?ib[5[zyt4fKNE,v">
+<field name="VAR" id="0DEzR;d=.je~Brs}^2ye">X</field>
+</block>
+</value>
+</block>
+</value>
+<value name="ADD1">
+<block type="math_single" id="s,Rl%vpfR;5R,%!w%J-U">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="4[gnD(a!7GJc9hwoCwL4">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="LKAHRle.#M@xhy6/#YUE">
+<field name="VAR" id="HYVM|s11o;d-Y~p)|AAn">Y</field>
+</block>
+</value>
+</block>
+</value>
+<value name="ADD2">
+<block type="math_single" id="qTTFcN9W?BmB6fK4.@ep">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="`:f(I_hNk%k8auyh6$^z">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="G$FJRA4o/#_9qY4}Qx/b">
+<field name="VAR" id="pEsGO!8v$e^gTi.7px76">Yaw</field>
+</block>
+</value>
+</block>
+</value>
+<value name="ADD3">
+<block type="math_number" id="KlCa_/,I1x7HPfUXm/RS">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id="E6,,#LLtpkhcT$XaHrpt">
+<field name="VAR" id="hI#%qaYyspk,BAVaxq)@">frontLeft</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="Kd.q#}?hs:HgA:U,z3g~">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number" id="VV1GvQlO;leYaX*72HHs">
+<field name="NUM">0</field>
+</shadow>
+<block type="math_arithmetic" id="!,{$gKx=]Cgho++htWHo">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="b)ot5}1+ZcRJPIv21XIm">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="asTWlO%wTsX]G{b4*B@^">
+<field name="VAR" id="HYVM|s11o;d-Y~p)|AAn">Y</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id=".jsSh2W/ASp0zHhWA~e6">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="42}x1_,Un+zGAZQnK);V">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="cg938mJ*Z!/fNXEC3c_%">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="f]P3g-nhO]OLWT29pbEh">
+<field name="VAR" id="0DEzR;d=.je~Brs}^2ye">X</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="Y+v$?$8%5M5`3*K+i/:P">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="dg+m{jZ-zr:p1D!q}Vk_">
+<field name="VAR" id="pEsGO!8v$e^gTi.7px76">Yaw</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="40`LKt8zE#JiZ6Mobve`">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="!-cN]}NA22#:uB0GikPj">
+<field name="VAR" id="F(Qn8r2#A7m7Hpf5XI}C">Denominator</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id="7F?bTx,I1.r4?3TrlIJ$">
+<field name="VAR" id="TR={l75($e54bqt+sF#o">backRight</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="QHdxHyQc|hR5?+}!~W2|">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+<block type="math_arithmetic" id="U@*.fhD1zCG|LFJI;~7a">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="!3M^r]6K|ET8?Fdr8$iR">
+<field name="VAR" id="HYVM|s11o;d-Y~p)|AAn">Y</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="/r)lZ$6z}7JSY6!Cnq^M">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id=".L~ZaW-JeP%v5W)~MRBS">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="rb%ryp,Z9]V%f:qdFWeh">
+<field name="VAR" id="0DEzR;d=.je~Brs}^2ye">X</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="~c4kZJt;W*+_q}GPTuyz">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="y}c_M$d]isI@8FKgMoY?">
+<field name="VAR" id="pEsGO!8v$e^gTi.7px76">Yaw</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="A(Eg3fHX+XUNF!K9:BAF">
+<field name="VAR" id="F(Qn8r2#A7m7Hpf5XI}C">Denominator</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id=")Ey.`MnP60y?[,ap{^Vb">
+<field name="VAR" id="w5g[_AM}B0CEY};_^c3V">backLeft</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="84FzsyQOlmPohETyf6vt">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+<block type="math_arithmetic" id=":E(#AL%:i7Si.,PM,33R">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="Q^JT_]L;.lKEltzIm#c`">
+<field name="VAR" id="HYVM|s11o;d-Y~p)|AAn">Y</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="Xtv`l+:Ye(;#8!2Z-d-S">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="W2Q,c*AO,`l,}RMw15|g">
+<field name="VAR" id="0DEzR;d=.je~Brs}^2ye">X</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="G]Tl~MDLuSc}_nDi/LSk">
+<field name="VAR" id="pEsGO!8v$e^gTi.7px76">Yaw</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="RSbNI2%@.@%Hpi[@06C9">
+<field name="VAR" id="F(Qn8r2#A7m7Hpf5XI}C">Denominator</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id=";%WH3tUg:D?E=ih9sjYC">
+<field name="VAR" id="Td$~#S2S5mVu8r)fJ,!j">frontRight</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="u$d%p#uBl^Vau8ygjT|o">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+<block type="math_arithmetic" id="a~Ug|7H32}V)_$dFB+vr">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="-1m,7RR7mPgF5FNorQ~y">
+<field name="VAR" id="HYVM|s11o;d-Y~p)|AAn">Y</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="9+*rr:S,Qa]?m5q^If)x">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="mAzc`u_3402A[U4%FXM|">
+<field name="VAR" id="0DEzR;d=.je~Brs}^2ye">X</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="*(^F%ly1PF%Tr_kW9%wJ">
+<field name="VAR" id="pEsGO!8v$e^gTi.7px76">Yaw</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id=".7do,*cE=WsbW|Fed-3A">
+<field name="VAR" id="F(Qn8r2#A7m7Hpf5XI}C">Denominator</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="Jcr//H!3g7$xE7knj8RV">
+<field name="IDENTIFIER">backLeftDriveMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"backLeftDriveMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+<block type="variables_get" id="R1lF?d0)DyT3/7.e;V6N">
+<field name="VAR" id="TR={l75($e54bqt+sF#o">backRight</field>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="{S;GY[`3O;MMT?|KE5X9">
+<field name="IDENTIFIER">backArmExtensionMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"backArmExtensionMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+<block type="variables_get" id="n19/-@dWj03#5fRdNi1q">
+<field name="VAR" id="Td$~#S2S5mVu8r)fJ,!j">frontRight</field>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="}p_Ny3nKQ)R?uQ_Y9P#5">
+<field name="IDENTIFIER">airplaneMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"airplaneMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="`4/r7DYOGrGgF$7c0qQV">
+<field name="NUM">0</field>
+</shadow>
+<block type="variables_get" id="sk|bO,ZIhe4L99kifRgW">
+<field name="VAR" id="w5g[_AM}B0CEY};_^c3V">backLeft</field>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="s!-E/CCDg})%{pa2,O)v">
+<field name="IDENTIFIER">armHeightMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"armHeightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="!{8@tneGqq!$J.!{$3!]">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="YMzNhN-R{=N_qlt!5BXQ">
+<field name="VAR" id="hI#%qaYyspk,BAVaxq)@">frontLeft</field>
+</block>
+</value>
+<next>
+<block type="telemetry_update" id="exvivmft-pX$n!1,8Ea$"/>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<Extra>
+<OpModeMeta flavor="TELEOP" group="" autoTransition="" />
+<Enabled value="true" />
+</Extra>
